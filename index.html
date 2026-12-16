@@ -592,18 +592,19 @@
       inset: 0;
       background:
         linear-gradient(90deg, var(--paper) 0%, rgba(245, 243, 239, 0.92) 28%, rgba(245, 243, 239, 0.18) 72%),
-        url('/hero-laptop.png') center right / cover no-repeat;
-      opacity: 0.78;
-      filter: saturate(0.72) contrast(0.96);
+        url('/hero-laptop.png') right 5% center / min(68vw, 900px) auto no-repeat;
+      background-color: var(--paper);
+      opacity: 0.9;
+      filter: saturate(0.86) contrast(1.02);
       pointer-events: none;
     }
 
     .hero-portrait {
       position: absolute;
-      z-index: 1;
-      right: clamp(2rem, 10vw, 9rem);
-      bottom: clamp(7.5rem, 16vh, 11rem);
-      width: clamp(170px, 18vw, 260px);
+      z-index: 3;
+      right: clamp(1.5rem, 5vw, 5rem);
+      bottom: clamp(6.5rem, 12vh, 8.5rem);
+      width: clamp(260px, 25vw, 360px);
       aspect-ratio: 0.78;
       object-fit: cover;
       object-position: center top;
@@ -612,6 +613,12 @@
       transform: rotate(3deg);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
       animation: heroPortraitIn 0.9s ease-out 0.35s both;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 4;
+      padding-right: clamp(15rem, 22vw, 22rem);
     }
 
     .hero-portrait:hover {
@@ -2100,18 +2107,22 @@
     }
     @media (max-width: 700px) {
       .hero-laptop-bg {
-        inset: 15% -42% 0 0;
-        opacity: 0.48;
+        inset: 12% -12% 0 0;
+        opacity: 0.56;
         background:
           linear-gradient(90deg, var(--paper) 0%, rgba(245, 243, 239, 0.78) 38%, rgba(245, 243, 239, 0.08) 100%),
-          url('/hero-laptop.png') center right / cover no-repeat;
+          url('/hero-laptop.png') right center / 94vw auto no-repeat;
       }
 
       .hero-portrait {
-        right: 1.25rem;
-        bottom: 8.5rem;
-        width: 132px;
+        right: 1rem;
+        bottom: 7.5rem;
+        width: 190px;
         border-width: 6px;
+      }
+
+      .hero-top {
+        padding-right: 0;
       }
     }
   </style>
