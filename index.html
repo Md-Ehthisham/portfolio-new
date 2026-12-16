@@ -573,7 +573,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 1;
+      display: none;
       transition: opacity 0.3s ease;
     }
 
@@ -584,6 +584,44 @@
     .hero-content {
       position: relative;
       z-index: 2
+    }
+
+    .hero-laptop-bg {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--paper) 0%, rgba(245, 243, 239, 0.92) 28%, rgba(245, 243, 239, 0.18) 72%),
+        url('/hero-laptop.png') center right / cover no-repeat;
+      opacity: 0.78;
+      filter: saturate(0.72) contrast(0.96);
+      pointer-events: none;
+    }
+
+    .hero-portrait {
+      position: absolute;
+      z-index: 1;
+      right: clamp(2rem, 10vw, 9rem);
+      bottom: clamp(7.5rem, 16vh, 11rem);
+      width: clamp(170px, 18vw, 260px);
+      aspect-ratio: 0.78;
+      object-fit: cover;
+      object-position: center top;
+      border: 10px solid var(--paper);
+      box-shadow: 0 24px 70px rgba(10, 10, 15, 0.2);
+      transform: rotate(3deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: heroPortraitIn 0.9s ease-out 0.35s both;
+    }
+
+    .hero-portrait:hover {
+      transform: rotate(0deg) translateY(-8px);
+      box-shadow: 0 30px 84px rgba(10, 10, 15, 0.28);
+    }
+
+    @keyframes heroPortraitIn {
+      from { opacity: 0; transform: translateY(30px) rotate(8deg); }
+      to { opacity: 1; transform: translateY(0) rotate(3deg); }
     }
 
     .hero-top {
@@ -2060,6 +2098,22 @@
         overflow: visible
       }
     }
+    @media (max-width: 700px) {
+      .hero-laptop-bg {
+        inset: 15% -42% 0 0;
+        opacity: 0.48;
+        background:
+          linear-gradient(90deg, var(--paper) 0%, rgba(245, 243, 239, 0.78) 38%, rgba(245, 243, 239, 0.08) 100%),
+          url('/hero-laptop.png') center right / cover no-repeat;
+      }
+
+      .hero-portrait {
+        right: 1.25rem;
+        bottom: 8.5rem;
+        width: 132px;
+        border-width: 6px;
+      }
+    }
   </style>
 </head>
 
@@ -2105,6 +2159,8 @@
   <!-- HERO -->
   <section id="hero">
     <canvas id="canvas-bg"></canvas>
+    <div class="hero-laptop-bg" aria-hidden="true"></div>
+    <img class="hero-portrait" src="/ehthisham-portrait.png" alt="Portrait of Mohammed Ehthishamul Haq">
     <div class="hero-content">
       <div class="hero-top">
         <h1 class="hero-name">
